@@ -22,7 +22,14 @@
       --text-dark: #2c1e16;
       --text-muted: #6e5a4f;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
     body {
       background-color: var(--outer-bg);
       font-family: 'Noto Serif KR', serif;
@@ -124,6 +131,7 @@
       color: var(--gold-light);
       letter-spacing: 1px;
       pointer-events: none;
+      white-space: nowrap;
     }
     @keyframes pulseSeal {
       0%, 100% { box-shadow: 0 0 0 0 rgba(229, 201, 137, 0.45), 0 8px 25px rgba(0,0,0,0.6); }
@@ -354,6 +362,7 @@
       align-items: center;
       justify-content: center;
       border: 1px solid rgba(0,0,0,0.1);
+      white-space: nowrap;
     }
     .btn-naver { background-color: #03C75A; color: #fff; }
     .btn-kakao { background-color: #FEE500; color: #191919; }
@@ -379,7 +388,7 @@
       white-space: pre-line;
     }
 
-    /* 계좌번호 */
+    /* 계좌번호 (한 줄 유지 및 버튼 공간 확보) */
     .account-card {
       background: var(--parchment-card);
       border: 1px solid rgba(184, 145, 70, 0.45);
@@ -388,10 +397,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       text-align: left;
     }
+    .account-info { min-width: 0; flex: 1; }
     .account-info .role { font-size: 12px; color: var(--gold-dark); margin-bottom: 4px; }
-    .account-info .bank { font-size: 14px; font-weight: 600; }
+    .account-info .bank {
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
     .copy-btn {
       background: #241118;
       color: var(--gold-light);
@@ -400,6 +415,8 @@
       font-family: inherit;
       font-size: 12.5px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .copy-btn:active { background: var(--gold-main); color: #fff; }
 
@@ -428,6 +445,7 @@
       font-weight: 600;
       letter-spacing: 1px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .guestbook-list { text-align: left; }
     .guest-item {
